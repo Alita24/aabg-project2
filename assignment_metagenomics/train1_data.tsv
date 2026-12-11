@@ -1,0 +1,21 @@
+fasta_file	geo_loc_name	lat_lon	train_line
+train1/SRR27257421_1.fasta.gz	Auckland	36.8623448 S 174.8094938 E	Orakei_station_
+train1/SRR27257890_1.fasta.gz	Auckland	36.8787746 S 174.8542311 E	Glen_Innes_Railway_Station
+train1/SRR27258018_1.fasta.gz	Auckland	36.8662717 S 174.8207246 E	Meadowbank_station_
+train1/SRR27257459_1.fasta.gz	Berlin	52.5088698 N 13.3227731 E	Ernst-Reuter-Platz_
+train1/SRR27257977_1.fasta.gz	Berlin	52.510608 N 13.4904944 E	Lichtenberg_
+train1/SRR27258075_1.fasta.gz	Berlin	52.5127771 N 13.2677184 E	Neu_Westend_
+train1/SRR27257666_1.fasta.gz	Edinburgh	55.939118 N 3.104399 W	Asda
+train1/SRR27257992_1.fasta.gz	Edinburgh	55.95176 N 3.173685 W	Holyrood_Busstop
+train1/SRR27258063_1.fasta.gz	Edinburgh	55.939094 N 3.104528 W	Asda
+train1/SRR28910830_1.fasta.gz	Kyiv	missing	Heroiv_Dnipra
+train1/SRR28910833_1.fasta.gz	Kyiv	missing	Maidan_Nezalezhnosti
+train1/SRR28910935_1.fasta.gz	Kyiv	missing	Petrivka
+train1/SRR27257341_1.fasta.gz	London	51.51519833 N 0.14175309 W	Oxford Circus
+train1/SRR27257495_1.fasta.gz	London	51.45267416 N 0.14795997 W	Clapham South
+train1/SRR28911042_1.fasta.gz	London	51.53046702 N 0.12383855 W	King's Cross St. Pancras
+train1/SRR28910761_1.fasta.gz	Singapore	1.386128 N 103.744284 E	cck
+train1/SRR28911201_1.fasta.gz	Singapore	1.354435 N 103.960375 E	Tampines
+train1/SRR27257468_1.fasta.gz	Tokyo	35.60114099 N 139.6846014 E	Tokyo_Tech
+train1/SRR27257649_1.fasta.gz	Tokyo	35.6053238 N 139.6824074 E	West_Hall
+train1/SRR28911312_1.fasta.gz	Tokyo	35.658743 N 139.699563 E	shibuya_crossing
