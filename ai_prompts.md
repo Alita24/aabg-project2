@@ -1,9 +1,9 @@
 ### `classifier.py`
 notebooklm:
-- get me anything you can from these slides about generating sketches
+- Wyciągnij wszystko co dotyczy generowania sketch'ów z tych slajdów
 
 claude:
-- what mmh3 hash functions are there - list 10
+- Jakie są funkcje hasujące w mmh3 - podaj 10
 - Jakie są inne metody oprócz Jaccarda i containment, które mogą dać lepsze wyniki?
 - Jak mozna obliczać wagi hashy potrzebne w tych nowych metodach klasyfikacji? (stąd  szkic `build_model` i `calculate_hash_weights`)
 

@@ -1,4 +1,3 @@
-
 import pandas as pd
 import gzip
 import mmh3, os, sys
@@ -8,6 +7,8 @@ import numpy as np
 SCALE = 100
 MAX_HASH = 2**32 // SCALE
 K = 21
+COMP = bytes.maketrans(b"ACGT", b"TGCA")   # A<->T, C<->G
+
 
 def log(msg):
     print(msg, file=sys.stderr, flush=True)   # postęp na stderr, od razu widoczny
@@ -20,13 +21,13 @@ def read_csv(file_path, train=False, delimiter="\t"):
         return data.iloc[:, 0]
 
 def read_fasta(path):
-    with gzip.open(path, "rb") as f:          # bytes, nie str
+    with gzip.open(path, "rb") as f: # bytes, nie str
         header, seqs = None, []
         for line in f:
             line = line.rstrip()
             if not line:
                 continue
-            if line[:1] == b">":              # w bytes line[0] to int, więc porównujemy wycinek
+            if line[:1] == b">": # w bytes line[0] to int, więc porównujemy wycinek
                 if header is not None:
                     yield header, b"".join(seqs)
                 header, seqs = line[1:], []
@@ -35,7 +36,6 @@ def read_fasta(path):
         if header is not None:
             yield header, b"".join(seqs)
 
-COMP = bytes.maketrans(b"ACGT", b"TGCA")   # A<->T, C<->G
 
 def sketching(seq, k, sketch):
     rc = seq.translate(COMP)[::-1]          # druga nić: komplement odwrócony
@@ -46,13 +46,11 @@ def sketching(seq, k, sketch):
         hashed = mmh3.mmh3_32_uintdigest(min(fw, bw), 0)  # bierzemy mniejszy z dwóch
         if hashed < MAX_HASH:
             sketch.add(hashed)
-# idea tworze jakis set zahashowanych kmerow dla danego miejsca
 
 def sketch_file(path, k=K):
-    # jedna funkcja dla plików treningowych i testowych
     n_reads = 0
     sketch = set()
-    for header, seq in read_fasta(path):
+    for _, seq in read_fasta(path):
         if b"N" not in seq:
             sketching(seq, k, sketch)
         else:
