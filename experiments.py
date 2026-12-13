@@ -208,4 +208,4 @@ if __name__ == "__main__":
     elif cmd == "compare":
         cmd_compare(sys.argv[2], sys.argv[3])
     elif cmd == "real":
-        cmd_real(*sys.argv[2:8], sys.argv[8], int(sys.argv[9]), int(sys.argv[10]))
+        cmd_real(*sys.argv[2:9], int(sys.argv[9]))
