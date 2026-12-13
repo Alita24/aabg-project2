@@ -51,7 +51,6 @@ def sketching(seq, k, sketch):
 
 def sketch_file(path, k=K):
     # jedna funkcja dla plików treningowych i testowych
-    t_file = time.perf_counter()
     n_reads = 0
     sketch = set()
     for header, seq in read_fasta(path):
@@ -63,9 +62,7 @@ def sketch_file(path, k=K):
                     sketching(piece, k, sketch)
         n_reads += 1
         if n_reads % 100_000 == 0:
-            dt = time.perf_counter() - t_file
             log(f"    {n_reads:>9,} reads  {dt:7.1f} s  ({n_reads / dt:,.0f} reads/s)")
-    dt = time.perf_counter() - t_file
     per_1M = dt / max(n_reads, 1) * 1e6 / 60
     log(f"    done: {n_reads:,} reads, sketch size {len(sketch):,} in {dt:.2f} s "
         f"-> {per_1M:.2f} min per 1M reads")
